@@ -21,7 +21,7 @@ my $token = eval {  $stripe->create_token({
                      })  
                 };
              
-if ($exc = $@) {
+if ($exc = $@) { #thank you, Naveed
     $obj = from_json($exc->content);
     print "Token: ".$obj->{'error'}->{'message'}."\n";
 } else {
