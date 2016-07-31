@@ -9,7 +9,7 @@ use Data::Dumper;
 my ($obj, $exc);
 
 my $stripe = WebService::Stripe->new(
-    api_key => 'sk_test_DG8C1boI78Ue3yJAHxYrWxdP'
+    api_key => 'sk_test_DG8__________________YrWxdP'
 );
 
 my $token = eval {  $stripe->create_token({ 
@@ -52,7 +52,7 @@ Token: success
 Charge: Your card was declined.
 
 $VAR1 = {
-          'client_ip' => '173.254.216.23',
+          'client_ip' => '175.456.456.23',
           'created' => 1469971634,
           'used' => bless( do{\(my $o = 0)}, 'JSON::XS::Boolean' ),
           'type' => 'card',
@@ -79,11 +79,11 @@ $VAR1 = {
                       'country' => 'US',
                       'fingerprint' => 'EZ6FkkogdqK3dj02',
                       'exp_year' => 2018,
-                      'id' => 'card_18dJyICJAurfnBjvpUHPFTay',
+                      'id' => 'card_18dJyICJ_________pUHPFTay',
                       'object' => 'card'
                     },
           'object' => 'token',
-          'id' => 'tok_18dJyICJAurfnBjvIgaULYPj'
+          'id' => 'tok_18dJyIC________aULYPj'
         };
 ```  
  
