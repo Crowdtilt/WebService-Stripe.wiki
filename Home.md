@@ -3,6 +3,7 @@ Webservice::Stripe applied in e-commerce
 ```
 use WebService::Stripe;
 use JSON;
+#use CGI::Application::Plugin::JSON ':all';  as well, but see how from_json gets treated below
 use HTTP::Response;
 use Data::Dumper;
 
@@ -22,7 +23,7 @@ my $token = eval {  $stripe->create_token({
                 };
              
 if ($exc = $@) { #thank you, Naveed
-    $obj = from_json($exc->content);
+    $obj = from_json($exc->content); #if using something like CGI::App...::Plugin::JSON, use $self->from_json
     print "Token: ".$obj->{'error'}->{'message'}."\n";
 } else {
     print "Token: success\n";
@@ -37,7 +38,7 @@ my $charge = eval { $stripe->create_charge({
                   };
 
 if ($exc = $@) {
-    $obj = from_json($exc->content); #returns JSON string
+    $obj = from_json($exc->content); #if using something like CGI::App...::Plugin::JSON, use $self->from_json
     print "Charge: ".$obj->{'error'}->{'message'}."\n";
 } else {
     print "Charge: success\n";
