@@ -126,7 +126,7 @@ Client-side HTML & Javascript
 <script src="https://js.stripe.com/v3/"></script>
 <script>
     <!-- https://stripe.com/docs/elements/examples -->                
-    var stripe = Stripe('pk_test_dEQLZH7V8MU9Q8sq8lWrsTwh');
+    var stripe = Stripe('pk_test_dE_______________Twh');
     //create instance of elements
     var elements = stripe.elements();
     //create instance of a card
