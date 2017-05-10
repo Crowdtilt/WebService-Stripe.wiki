@@ -13,6 +13,8 @@ my $stripe = WebService::Stripe->new(
     api_key => 'sk_test_DG8__________________YrWxdP'
 );
 
+#Warning from Stripe: handling any card information, as create_token does, on the server-side will require your site to undergo its own PCI Scan and will make you ineligible for Stripe's Radar program. They highly recommend using their Elements or Checkout APIs on the front end and then passing the token returned to your Perl. See below for HTML and Javascript
+ 
 my $token = eval {  $stripe->create_token({ 
                     'card[number]'    => '4000000000000002', #bad card
                     #'card[number]'    => '4242424242424242', #good card
@@ -33,6 +35,8 @@ my $charge = eval { $stripe->create_charge({
                     "amount" => 1000,
                     "currency" => "usd",
                     "source" => $token->{'id'}, #access hash for needed id
+                    #alternative if not creating the token above in compliance with Stripe:
+                    #"source" => $self->query->param('token_from_form'),
                     "description" => "Example charge"
                     })  
                   };
@@ -111,3 +115,51 @@ card
 print $token->{'card'}{'brand'};
 Visa
 ```
+Client-side HTML & Javascript
+
+<p class="wrap stripe">
+    <label for="card_number" class="blabel">Credit or debit card</label>
+    <span id="card-element" class="card-input"></span>
+</p>
+    
+<script src="//ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>    
+<script src="https://js.stripe.com/v3/"></script>
+<script>
+    <!-- https://stripe.com/docs/elements/examples -->                
+    var stripe = Stripe('pk_test_dEQLZH7V8MU9Q8sq8lWrsTwh');
+    //create instance of elements
+    var elements = stripe.elements();
+    //create instance of a card
+    var card = elements.create('card'); 
+    //insert form
+    card.mount('#card-element');
+    
+    //run and validate card
+    card.addEventListener('blur', function(event) {
+        stripe.createToken(card).then(function(result) {
+            if (result.error) {
+                // Inform the user if there was an error
+                $('label[for=card_number]').text(result.error.message).addClass('error_label');
+                return false;
+            } else {
+                $('.error').hide();
+                $('#code').val(result.token.id);
+                $('label[for=card_number]').text("Credit or debit card").removeClass('error_label');
+            }
+        });  
+    });              
+    
+    //submit the form
+    $('#stripepay').ajaxForm({
+        type: "POST",
+        url: $(this).attr('action'),
+        datatype: "json",
+        beforeSubmit: function() {
+            //...do stuff ...
+        },
+        success: function(result){
+           //...do stuff ...
+            }); 
+        } 
+    });
+</script>
