@@ -116,7 +116,7 @@ print $token->{'card'}{'brand'};
 Visa
 ```
 Client-side HTML & Javascript
-
+```
 <p class="wrap stripe">
     <label for="card_number" class="blabel">Credit or debit card</label>
     <span id="card-element" class="card-input"></span>
@@ -163,3 +163,4 @@ Client-side HTML & Javascript
         } 
     });
 </script>
+```
