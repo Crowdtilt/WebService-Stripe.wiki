@@ -147,7 +147,22 @@ Client-side HTML & Javascript
                 $('label[for=card_number]').text("Credit or debit card").removeClass('error_label');
             }
         });  
-    });              
+    });     
+    window.preSubmit = function preSubmit (event, cb) {
+        stripe.createToken(card).then(function(result) {
+            if (result.error) {
+                // Inform the user if there was an error
+                $('label[for=card_number]').text(result.error.message).addClass('error_label');
+                $('#overlay').fadeOut('fast');
+                 return;
+            } else { //put approval token into hidden field to pass to Perl
+                $('.error').hide();
+                $('#token').val(result.token.id);
+                $('label[for=card_number]').text("Card information is correct").removeClass('error_label');
+                cb(event);
+            }
+        });
+    }         
     
     //submit the form
     $('#stripepay').ajaxForm({
